@@ -81,7 +81,7 @@ The custom control board was designed in **Altium Designer 21** to integrate the
 ## Repository Structure
 
 ```text
-SafeRise-IoT-Balcony-Safety/
+SafeRise-Smart-Balcony-Barrier/
 ├── firmware/
 │   ├── esp32_main/          # Main ESP32-S controller (E-Ra IoT, Radar, Servo, ESP-NOW)
 │   ├── esp32_fire_node/     # Secondary ESP32 fire-detection node (ESP-NOW)
