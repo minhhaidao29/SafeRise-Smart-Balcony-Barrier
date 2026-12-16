@@ -14,9 +14,9 @@
 
 ## Demo Video
 
-[![Watch the SafeRise Demo](assets/prototype_photo.jpg)](YOUR_YOUTUBE_LINK_HERE)
+[![Watch the SafeRise Demo](assets/prototype_photo.jpg)](https://youtu.be/wnO17yXPGJI)
 
-**[Watch Full System Demonstration on YouTube](YOUR_YOUTUBE_LINK_HERE)**
+**[Watch Full System Demonstration on YouTube](https://youtu.be/wnO17yXPGJI)**
 
 ---
 
