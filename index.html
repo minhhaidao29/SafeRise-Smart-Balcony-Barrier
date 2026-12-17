@@ -18,6 +18,7 @@ img{max-width:100%;border-radius:10px;background:#fff}#bar{transition:transform 
 .scroll,pre{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #fff3;padding:8px;text-align:left;vertical-align:top}pre{background:var(--card);padding:16px;border-radius:12px;font-size:13px}
 .bar{display:flex;align-items:center;gap:10px;margin:8px 0}.bar span{width:120px;font-size:14px}.bar i{height:18px;background:var(--ac);border-radius:4px}
 figure{margin:0}figure img{width:100%}figcaption{font:600 23px/1.2 Caveat,cursive;color:var(--ac)}footer{margin:72px 0 24px}
+p,li,h2{text-wrap:pretty}
 </style></head><body>
 <nav><a href="#top">Try it</a><a href="#problem">Problem</a><a href="#architecture">System</a><a href="#priority">Priority</a><a href="#results">Results</a><a href="#hardware">PCB</a><a href="#iterations">Iterations</a><a href="#logbook">Logbook</a><a href="#docs">Documents</a></nav><main><header id="top">
 <h1 style="font-size:clamp(30px,5.5vw,48px)">SafeRise: IoT-Integrated Smart Balcony Barrier System</h1>
@@ -30,13 +31,13 @@ figure{margin:0}figure img{width:100%}figcaption{font:600 23px/1.2 Caveat,cursiv
 <g id="bar" style="transform:translateY(95px)" stroke="var(--ac)" stroke-width="7"><path d="M35 90H265M45 90v95M80 90v95M115 90v95M150 90v95M185 90v95M220 90v95M255 90v95"/></g>
 <rect x="0" y="190" width="300" height="30" fill="var(--card)"/><path d="M10 190H290" stroke="currentColor" stroke-width="5"/></svg>
 <p id="st" aria-live="polite"></p></div>
-<div><p><button data-k="person">Person within 10 cm</button></p><p><button data-k="rain">Rain</button></p><p><button data-k="wind">Wind over 10 m/s</button></p><p><button data-k="fire">Smoke or flame</button></p><p><button id="open">Open barrier</button></p></div></div>
+<div><p><button data-k="person">Person within 10 cm</button></p><p><button data-k="rain">Rain</button></p><p><button data-k="wind">Wind over 10 m/s</button></p><p><button data-k="fire">Smoke or flame</button></p><p><button id="open">Open barrier</button></p></div></div>
 </header>
 <section><h2>The real prototype</h2><img src="assets/prototype_photo.jpg" alt="SafeRise prototype and fire node"><p><a href="https://youtu.be/wnO17yXPGJI" target="_blank" rel="noopener">Watch the full demonstration on YouTube</a></p><p>Built with ESP32-S and ATmega328P, a PCB designed in Altium Designer 21, and ESP-NOW, 4G SMS and E-Ra IoT links.</p></section>
 <section id="problem"><h2>Problem & Solution</h2><p>Conventional balcony safety fixtures (such as fixed steel cages or static nets) protect children from falling, but they become lethal obstacles that block evacuation and rescue access during apartment fires.</p>
 <p><strong>SafeRise</strong> replaces static barriers with a motorized, sensor-driven barrier governed by a <strong>fire-priority state machine</strong>:</p>
 <ul>
-<li><strong>Active Fall &amp; Weather Protection:</strong> Automatically deploys the barrier when a person approaches within 10 cm of the railing, or upon detecting rain, or strong winds (&gt; 10 m/s).</li>
+<li><strong>Active Fall &amp; Weather Protection:</strong> Automatically deploys the barrier when a person approaches within 10 cm of the railing, or upon detecting rain, or strong winds (&gt; 10 m/s).</li>
 <li><strong>Absolute Fire-Escape Priority:</strong> Immediately overrides all other conditions to retract the barrier flush with the floor when smoke, flame, or an adjacent fire alert is detected.</li>
 <li><strong>Offline Resilience:</strong> Maintains operation during power outages and Wi-Fi disruptions via an automatic <strong>Lithium UPS backup</strong> and a <strong>4G cellular module (SIM EG800K)</strong> for emergency SMS alerts.</li>
 <li><strong>Zero-Internet Inter-Apartment Alerting:</strong> Uses the <strong>ESP-NOW</strong> protocol to link neighboring fire-detection nodes, triggering early evacuation alerts before fire spreads.</li>
@@ -46,7 +47,7 @@ figure{margin:0}figure img{width:100%}figcaption{font:600 23px/1.2 Caveat,cursiv
 <li><strong>Arduino Nano (ATmega328P):</strong> Handles real-time analog/digital sensor acquisition (HC-SR04 ultrasonic, MQ-2 smoke, flame, rain, anemometer), 20x4 I2C LCD telemetry, DS3231 RTC timestamping, local 12V siren activation, and 4G SMS dispatch via AT commands (<code>SIM EG800K</code>).</li>
 <li><strong>ESP32-S (Main Controller):</strong> Communicates with the Nano over UART (9600 baud), interfaces with the 24 GHz mmWave Radar (<code>HLK-LD2410B</code>), executes the priority state machine to drive the dual-servo barrier via LEDC PWM, syncs real-time telemetry and remote controls with <strong>E-Ra IoT</strong>, and exchanges fire alerts over <strong>ESP-NOW</strong>.</li>
 <li><strong>ESP32 Fire Node (Secondary Unit):</strong> Deployed in adjacent rooms or neighboring apartments with flame, MQ-2, and MQ-135 sensors. Automatically scans and synchronizes with the main router's Wi-Fi channel to broadcast low-latency ESP-NOW fire alerts without internet dependency.</li>
-</ol></section><section id="priority"><h2>Who wins when signals collide</h2><p>When several alerts arrive together, the highest one is reported. The first three lower the barrier and override the last three, which raise it.</p><ol class="pri"><li>Fire alert from the neighbouring node</li><li>Flame</li><li>Smoke</li><li>Wind over 10 m/s</li><li>Rain</li><li>Person at the railing</li></ol></section><section id="results"><h2>Experimental Results</h2><p>All scenarios were validated across <strong>20 repeated trials</strong> on the physical prototype:</p>
+</ol></section><section id="priority"><h2>Who wins when signals collide</h2><p>When several alerts arrive together, the highest one is reported. The first three lower the barrier and override the last three, which raise it.</p><ol class="pri"><li>Fire alert from the neighbouring node</li><li>Flame</li><li>Smoke</li><li>Wind over 10 m/s</li><li>Rain</li><li>Person at the railing</li></ol></section><section id="results"><h2>Experimental Results</h2><p>All scenarios were validated across <strong>20 repeated trials</strong> on the physical prototype:</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -57,29 +58,29 @@ figure{margin:0}figure img{width:100%}figcaption{font:600 23px/1.2 Caveat,cursiv
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>Dual-Verification Child Detection</strong> (Radar + Ultrasonic &lt; 10 cm)</td>
+<td style="text-align: left;"><strong>Dual-Verification Child Detection</strong> (Radar + Ultrasonic &lt; 10 cm)</td>
 <td style="text-align: left;">Detection Accuracy</td>
 <td style="text-align: left;"><strong>95%</strong> (19/20 trials)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Barrier Deployment</strong> (Fall Prevention / Rain / Wind &gt; 12 m/s)</td>
+<td style="text-align: left;"><strong>Barrier Deployment</strong> (Fall Prevention / Rain / Wind &gt; 12 m/s)</td>
 <td style="text-align: left;">Response Time</td>
-<td style="text-align: left;"><strong>2.8 s</strong> (with 85 dB alarm)</td>
+<td style="text-align: left;"><strong>2.8 s</strong> (with 85 dB alarm)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Emergency Fire-Escape Retraction</strong> (Smoke / Flame Override)</td>
 <td style="text-align: left;">Response Time</td>
-<td style="text-align: left;"><strong>2.1 s</strong></td>
+<td style="text-align: left;"><strong>2.1 s</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Inter-Apartment Fire Alert</strong> (ESP-NOW, Offline)</td>
 <td style="text-align: left;">Transmission Latency</td>
-<td style="text-align: left;"><strong>0.8 s</strong></td>
+<td style="text-align: left;"><strong>0.8 s</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Emergency 4G SMS Alert</strong> (SIM EG800K, Offline)</td>
 <td style="text-align: left;">Delivery Time</td>
-<td style="text-align: left;"><strong>3.4 s</strong></td>
+<td style="text-align: left;"><strong>3.4 s</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Continuous System Stability Test</strong></td>
@@ -88,7 +89,7 @@ figure{margin:0}figure img{width:100%}figcaption{font:600 23px/1.2 Caveat,cursiv
 </tr>
 </tbody>
 </table></div>
-<div class="bar"><span>Raise barrier</span><i style="width:49.41176470588235%"></i><b>2.8 s</b></div><div class="bar"><span>Fire retraction</span><i style="width:37.05882352941177%"></i><b>2.1 s</b></div><div class="bar"><span>ESP-NOW alert</span><i style="width:14.11764705882353%"></i><b>0.8 s</b></div><div class="bar"><span>4G SMS</span><i style="width:60.0%"></i><b>3.4 s</b></div></section><section id="hardware"><h2>Hardware & PCB Design</h2><p>The custom control board was designed in <strong>Altium Designer 21</strong> to integrate the dual-MCU module, motor driver, power regulation, and sensor headers while minimizing signal interference.</p>
+<div class="bar"><span>Raise barrier</span><i style="width:49.41176470588235%"></i><b>2.8 s</b></div><div class="bar"><span>Fire retraction</span><i style="width:37.05882352941177%"></i><b>2.1 s</b></div><div class="bar"><span>ESP-NOW alert</span><i style="width:14.11764705882353%"></i><b>0.8 s</b></div><div class="bar"><span>4G SMS</span><i style="width:60.0%"></i><b>3.4 s</b></div></section><section id="hardware"><h2>Hardware & PCB Design</h2><p>The custom control board was designed in <strong>Altium Designer 21</strong> to integrate the dual-MCU module, motor driver, power regulation, and sensor headers while minimizing signal interference.</p>
 <table>
 <thead>
 <tr>
@@ -103,8 +104,8 @@ figure{margin:0}figure img{width:100%}figcaption{font:600 23px/1.2 Caveat,cursiv
 </tr>
 </tbody>
 </table></section><section id="iterations"><h2>Engineering Challenges & Iterations</h2><ul>
-<li><strong>Eliminating False Alarms:</strong> Early tests using a standalone ultrasonic sensor suffered from environmental noise (wind gusts and passing vehicles). Integrating a <strong>24 GHz mmWave Radar (HLK-LD2410B)</strong> for dual-verification (human presence <em>AND</em> distance &lt; 10 cm) resolved false triggers while maintaining 95% accuracy.</li>
-<li><strong>Resolving 3D-Printed Gear Jamming:</strong> During high-frequency stress testing, surface friction on 3D-printed structural ribs caused servo overload. Sanding the contact surfaces and lubricating the gear train eliminated jamming (0/20 jams) and reduced retraction time from 3.5 s to 2.1 s.</li>
+<li><strong>Eliminating False Alarms:</strong> Early tests using a standalone ultrasonic sensor suffered from environmental noise (wind gusts and passing vehicles). Integrating a <strong>24 GHz mmWave Radar (HLK-LD2410B)</strong> for dual-verification (human presence <em>AND</em> distance &lt; 10 cm) resolved false triggers while maintaining 95% accuracy.</li>
+<li><strong>Resolving 3D-Printed Gear Jamming:</strong> During high-frequency stress testing, surface friction on 3D-printed structural ribs caused servo overload. Sanding the contact surfaces and lubricating the gear train eliminated jamming (0/20 jams) and reduced retraction time from 3.5 s to 2.1 s.</li>
 <li><strong>ESP-NOW Channel Synchronization:</strong> The secondary fire node initially failed to pair when the main router dynamically switched Wi-Fi channels. Implementing an automated periodic Wi-Fi channel scanner on the secondary node ensured reliable reconnection without internet dependency.</li>
 </ul></section>
 <section id="logbook"><h2>From the research logbook</h2><div class="g" style="align-items:start">
