@@ -70,6 +70,8 @@ The custom control board was designed in **Altium Designer 21** to integrate the
 | :---: | :---: |
 | ![PCB 2D](hardware/pcb_2d_layout.png) | ![PCB 3D](hardware/pcb_3d_render.png) |
 
+The Altium Designer source project for PCB Rev A (project, schematic and PCB layout) is included in `hardware/saferise_altium_reva.zip`.
+
 ---
 
 ## Engineering Challenges & Iterations
@@ -80,6 +82,15 @@ The custom control board was designed in **Altium Designer 21** to integrate the
 
 ---
 
+## Prototype Status and Next Version
+
+SafeRise is a working prototype that proves the concept at desktop scale. It is not a certified safety product. These are its known limits and what the next version would change.
+
+* **Detection:** Radar and ultrasonic sensing detect that a person is near the railing, not their age, and the 10 cm trigger is tuned for the model. A full-size balcony needs a wider sensing zone and a faster panel.
+* **Power:** The Li-ion backup covers short outages only. The next version needs a larger battery pack with protection circuits and a measured power budget.
+* **Wireless alerts:** ESP-NOW messages between apartments are not encrypted yet. The next version adds encryption and authentication.
+* **Weather:** The sensors and enclosure are not fully waterproofed, and wind load on the panel is not calculated yet. A production version needs waterproof sensors, an IP65-rated enclosure and a wind-load design.
+
 ## Repository Structure
 
 ```text
@@ -88,6 +99,7 @@ SafeRise-Smart-Balcony-Barrier/
 │   ├── esp32_main/          # Main ESP32-S controller (E-Ra IoT, Radar, Servo, ESP-NOW)
 │   ├── esp32_fire_node/     # Secondary ESP32 fire-detection node (ESP-NOW)
 │   └── arduino_nano/        # ATmega328P sensor hub, LCD, RTC, and 4G SIM EG800K
-├── hardware/                # Altium Designer 2D/3D PCB renders
+├── hardware/                # Altium 2D/3D PCB renders and Rev A source project
 ├── docs/                    # Original competition report, poster, and research logbook
 └── assets/                  # Block diagram, experimental charts, and prototype media
+```
