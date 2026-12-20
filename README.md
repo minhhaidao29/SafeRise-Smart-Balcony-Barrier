@@ -1,7 +1,5 @@
 # SafeRise: IoT-Integrated Smart Balcony Barrier System
 
-**[Open the interactive project page](https://minhhaidao29.github.io/SafeRise-Smart-Balcony-Barrier/)**
-
 ![MCU](https://img.shields.io/badge/MCU-ESP32--S%20%26%20ATmega328P-00599C?style=flat-square)
 ![PCB](https://img.shields.io/badge/PCB-Altium%20Designer%2021-A5915F?style=flat-square)
 ![Connectivity](https://img.shields.io/badge/Connectivity-ESP--NOW%20%7C%204G%20SMS%20%7C%20E--Ra%20IoT-2E7D32?style=flat-square)
@@ -81,15 +79,6 @@ The Altium Designer source project for PCB Rev A (project, schematic and PCB lay
 * **ESP-NOW Channel Synchronization:** The secondary fire node initially failed to pair when the main router dynamically switched Wi-Fi channels. Implementing an automated periodic Wi-Fi channel scanner on the secondary node ensured reliable reconnection without internet dependency.
 
 ---
-
-## Prototype Status and Next Version
-
-SafeRise is a working prototype that proves the concept at desktop scale. It is not a certified safety product. These are its known limits and what the next version would change.
-
-* **Detection:** Radar and ultrasonic sensing detect that a person is near the railing, not their age, and the 10 cm trigger is tuned for the model. A full-size balcony needs a wider sensing zone and a faster panel.
-* **Power:** The Li-ion backup covers short outages only. The next version needs a larger battery pack with protection circuits and a measured power budget.
-* **Wireless alerts:** ESP-NOW messages between apartments are not encrypted yet. The next version adds encryption and authentication.
-* **Weather:** The sensors and enclosure are not fully waterproofed, and wind load on the panel is not calculated yet. A production version needs waterproof sensors, an IP65-rated enclosure and a wind-load design.
 
 ## Repository Structure
 
